@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "IoTTelemetryHouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e0d5eb90-33b4-9c36-4fbc-4ab34dfab785"
+  }
+}

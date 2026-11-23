@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventstream",
+    "displayName": "IoTDeviceStream"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6b767e6d-b1c7-b750-4950-93a36b6da508"
+  }
+}

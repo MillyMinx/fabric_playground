@@ -1,0 +1,110 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "10s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "10s",
+    "minRefreshRate_V3": "10s"
+  },
+  "tiles": [
+    {
+      "id": "e3c95d48-a9fa-4b63-a446-74a9073ae2fa",
+      "title": "New Tile",
+      "visualType": "line",
+      "pageId": "035a045e-761f-4f61-be88-e06166804d04",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "f382b93f-c451-4f25-9ba1-efd45c910c43"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "d81c5ed1-0bba-45a4-b827-af3223612765",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "0260746f-0fe4-4ff1-88e5-1651886011e5",
+      "kind": "kusto-trident",
+      "name": "IoTTelemetryHouse",
+      "clusterUri": "",
+      "databaseArtifactId": "4dfab785-4ab3-4fbc-9c36-33b4e0d5eb90",
+      "database": "e0d5eb90-33b4-9c36-4fbc-4ab34dfab785",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "035a045e-761f-4f61-be88-e06166804d04"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "0260746f-0fe4-4ff1-88e5-1651886011e5"
+      },
+      "text": "SensorTelemetry\n| extend TempFahrenheit = (temperature * 1.8) + 32\n| extend AlertStatus = iff(temperature > 28, \"Hot\", \"Normal\")\n| project EventEnqueuedUtcTime, temperature, humidity\n| order by EventEnqueuedUtcTime asc",
+      "id": "f382b93f-c451-4f25-9ba1-efd45c910c43",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

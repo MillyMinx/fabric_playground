@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "86a1e5e7-a364-4ac9-95d9-91c17a496916",
+        "clusterUri": "https://trd-9xm21g7mz0ncy8dqsp.z9.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "4dfab785-4ab3-4fbc-9c36-33b4e0d5eb90"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "c0d86f2e-dd89-41ef-b6b2-190a9851e3d9",
+        "content": "SensorTelemetry\n| project EventEnqueuedUtcTime, temperature, humidity\n| order by EventEnqueuedUtcTime asc",
+        "title": "Tab",
+        "dataSourceId": "86a1e5e7-a364-4ac9-95d9-91c17a496916"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

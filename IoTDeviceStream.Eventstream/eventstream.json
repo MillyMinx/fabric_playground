@@ -1,0 +1,179 @@
+{
+  "sources": [
+    {
+      "id": "3f5c731c-4658-456d-a570-3e30e8f37ce0",
+      "name": "azure-iot-hub",
+      "type": "AzureIoTHub",
+      "properties": {
+        "dataConnectionId": "bacf9bb2-8ba7-483d-bf7b-f1b08c4f9c6b",
+        "consumerGroupName": "fabric-customer",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      }
+    }
+  ],
+  "destinations": [
+    {
+      "id": "bad5bf88-0026-4c3e-b244-c2641bb4b855",
+      "name": "EnrichedIoTOutput",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "e0d5eb90-33b4-9c36-4fbc-4ab34dfab785",
+        "databaseName": "IoTTelemetryHouse",
+        "tableName": "SensorTelemetryEnriched",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "SqlCode"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "SqlCode",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "4719e6ef-bdc1-4dfa-a659-dc8a41423f08",
+      "name": "IoTDeviceStream-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "azure-iot-hub"
+        }
+      ]
+    }
+  ],
+  "operators": [
+    {
+      "name": "SqlCode",
+      "type": "SQL",
+      "inputNodes": [
+        {
+          "name": "IoTDeviceStream-stream"
+        }
+      ],
+      "properties": {
+        "query": "-- **************************************************************\nSELECT\n    *,\n    (temperature * 1.8) + 32 AS TempFahrenheit,\n    CASE \n        WHEN temperature > 28 THEN 'High'\n        ELSE 'Normal'\n    END AS TempStatus\nINTO\n    [EnrichedIoTOutput]\nFROM\n    [IoTDeviceStream-stream]",
+        "advancedSettings": {
+          "eventsOutOfOrderPolicy": "Drop",
+          "eventsOutOfOrderMaxDelayInSeconds": 0,
+          "eventsLateArrivalMaxDelayInSeconds": 5
+        }
+      },
+      "inputSchemas": [
+        {
+          "name": "IoTDeviceStream-stream",
+          "schema": {
+            "columns": [
+              {
+                "name": "messageId",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "deviceId",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "temperature",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "humidity",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "EventProcessedUtcTime",
+                "type": "DateTime",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "PartitionId",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "EventEnqueuedUtcTime",
+                "type": "DateTime",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "IoTHub",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "MessageId",
+                    "type": "Record",
+                    "fields": [],
+                    "items": null
+                  },
+                  {
+                    "name": "CorrelationId",
+                    "type": "Record",
+                    "fields": [],
+                    "items": null
+                  },
+                  {
+                    "name": "ConnectionDeviceId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "ConnectionDeviceGenerationId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "EnqueuedTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "StreamId",
+                    "type": "Record",
+                    "fields": [],
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "compatibilityLevel": "1.1"
+}
